@@ -1,7 +1,9 @@
 {#- /v1/bundle/ is rendered from data/bundle-versions.lock, a byte-identical
     copy of zentinel's bundle-versions.lock (the file the binary embeds).
     Agent pages under content/v1/agents/ only supply descriptive metadata;
-    which agents are bundled, their versions and platforms come from the lock. -#}
+    which agents are bundled, their versions and platforms come from the lock.
+    "servers" are programs that run behind the proxy, not agents; they are kept
+    apart so that a client does not take them for agents. -#}
 {%- set lock = load_data(path="data/bundle-versions.lock", format="toml") -%}
 {%- set bundle_page = get_page(path="v1/bundle.md") -%}
 {"schema_version":1,"bundle":{"version":"{{ lock.bundle.version | safe }}","generated_at":"{{ bundle_page.date | date(format="%Y-%m-%dT%H:%M:%SZ") | safe }}"},"agents":{
@@ -21,4 +23,23 @@
 "checksums":{}
 }{% if not loop.last %},{% endif %}
 {%- endfor -%}
-}}
+}
+{%- if lock.servers -%}
+,"servers":{
+{%- for name, server in lock.servers -%}
+{%- if lock.platforms and name in lock.platforms -%}{%- set platforms = lock.platforms[name] -%}{%- else -%}{%- set platforms = lock.bundle.platforms -%}{%- endif -%}
+"{{ name | safe }}":{
+"version":"{{ server.version | safe }}",
+"repository":"{{ server.repository | safe }}",
+"binary_name":"{{ server.binary | safe }}",
+"download_urls":{
+{%- for platform in platforms -%}
+"{{ platform }}":"https://github.com/{{ server.repository | safe }}/releases/download/v{{ server.version | safe }}/{{ server.binary | safe }}-{{ server.version | safe }}-{{ platform }}.tar.gz"{% if not loop.last %},{% endif %}
+{%- endfor -%}
+},
+"checksums":{}
+}{% if not loop.last %},{% endif %}
+{%- endfor -%}
+}
+{%- endif -%}
+}

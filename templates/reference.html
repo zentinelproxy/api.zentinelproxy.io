@@ -64,7 +64,7 @@
 
         <section class="endpoint" id="ep-bundle" aria-labelledby="ep-bundle-h">
             <h2 class="endpoint__sig" id="ep-bundle-h"><span class="method">GET</span><code>/v1/bundle/</code></h2>
-            <p class="endpoint__desc">Bundle metadata with all included agents and download URLs. This is what <code>zentinel bundle</code> fetches. Current bundle: <code>{{ lock.bundle.version }}</code>.</p>
+            <p class="endpoint__desc">Bundle metadata with all included agents and download URLs. <code>servers</code> lists programs that run behind the proxy and are not agents. This is what <code>zentinel bundle</code> fetches. Current bundle: <code>{{ lock.bundle.version }}</code>.</p>
             {{ m::request(id="ep-bundle", path="/v1/bundle/", base=base) }}
             <div class="example">
                 {{ m::response_bar(id="ep-bundle", path="/v1/bundle/", raw=get_url(path="v1/bundle/")) }}

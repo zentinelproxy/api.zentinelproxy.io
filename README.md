@@ -27,7 +27,7 @@ Pages serves with a JSON content type. The `zentinel` binary reads
 | Path | Returns | Source |
 |---|---|---|
 | `/` | API index: name, version, the endpoint list and the agent count | `content/_index.md`, `templates/api/root.html` |
-| `/v1/bundle/` | the bundle version and, for every agent in the bundle lock, its version, repository, binary name and a download URL per platform it is released for | `data/bundle-versions.lock`, `templates/api/bundle.html` |
+| `/v1/bundle/` | the bundle version and, for every agent in the bundle lock, its version, repository, binary name and a download URL per platform it is released for; the same under `servers` for programs that run behind the proxy and are not agents (`mcp-server`) | `data/bundle-versions.lock`, `templates/api/bundle.html` |
 | `/v1/agents/` | every registered agent: name, version, status, category, description | `content/v1/agents/_index.md`, `templates/api/agents-list.html` |
 | `/v1/agents/{name}/` | one agent's full record (repository, binary, license, tags, protocol version, minimum Zentinel version, bundle group, download URLs) | `content/v1/agents/<name>.md`, `templates/api/agent-detail.html` |
 | `/v1/health/` | `status`, the bundle version and agent count, and when the bundle was generated | `templates/api/health.html` |
