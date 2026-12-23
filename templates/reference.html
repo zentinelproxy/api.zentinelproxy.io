@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "partials/macros.html" as m %}
 
 {#- Human-readable reference for the JSON API. Every example response is the
     real endpoint output: the same api/*.html template is included here with
@@ -15,7 +14,7 @@
 {%- set agents_section = get_section(path="v1/agents/_index.md") -%}
 {%- set bundle_page = get_page(path="v1/bundle.md") -%}
 {%- set lock = load_data(path="data/bundle-versions.lock", format="toml") -%}
-{%- set base = config.base_url | trim_end_matches(pat="/") -%}
+{%- set base = config.base_url | trim_end(pat="/") -%}
 <div class="container ref">
     <aside class="ref__toc" aria-labelledby="toc-title">
         <p class="ref__toc-title" id="toc-title">Endpoints</p>
@@ -41,7 +40,7 @@
             <div class="base-url">
                 <span class="base-url__label" id="base-url-label">Base URL</span>
                 <code id="base-url">{{ base }}</code>
-                {{ m::copy_button(target="base-url", what="base URL") }}
+                {{ <copy_button target="base-url" what="base URL" /> }}
             </div>
 
             <dl class="facts">
@@ -55,50 +54,50 @@
         <section class="endpoint" id="ep-index" aria-labelledby="ep-index-h">
             <h2 class="endpoint__sig" id="ep-index-h"><span class="method">GET</span><code>/</code></h2>
             <p class="endpoint__desc">API index: name, version, the list of endpoints and the number of registered agents.</p>
-            {{ m::request(id="ep-index", path="/", base=base) }}
+            {{ <request id="ep-index" path="/" base={base} /> }}
             <div class="example">
-                {{ m::response_bar(id="ep-index", path="/", raw=get_url(path="/")) }}
-                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /"><code id="ep-index-res" data-json>{% filter escape %}{% include "api/root.html" %}{% endfilter %}</code></pre>
+                {{ <response_bar id="ep-index" path="/" raw={get_url(path="/")} /> }}
+                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /"><code id="ep-index-res" data-json>{% filter escape_html | safe %}{% include "api/root.html" %}{% endfilter %}</code></pre>
             </div>
         </section>
 
         <section class="endpoint" id="ep-bundle" aria-labelledby="ep-bundle-h">
             <h2 class="endpoint__sig" id="ep-bundle-h"><span class="method">GET</span><code>/v1/bundle/</code></h2>
             <p class="endpoint__desc">Bundle metadata with all included agents and download URLs. <code>servers</code> lists programs that run behind the proxy and are not agents. This is what <code>zentinel bundle</code> fetches. Current bundle: <code>{{ lock.bundle.version }}</code>.</p>
-            {{ m::request(id="ep-bundle", path="/v1/bundle/", base=base) }}
+            {{ <request id="ep-bundle" path="/v1/bundle/" base={base} /> }}
             <div class="example">
-                {{ m::response_bar(id="ep-bundle", path="/v1/bundle/", raw=get_url(path="v1/bundle/")) }}
-                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /v1/bundle/"><code id="ep-bundle-res" data-json>{% for p in ["v1/bundle.md"] %}{% set page = get_page(path=p) %}{% filter escape %}{% include "api/bundle.html" %}{% endfilter %}{% endfor %}</code></pre>
+                {{ <response_bar id="ep-bundle" path="/v1/bundle/" raw={get_url(path="v1/bundle/")} /> }}
+                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /v1/bundle/"><code id="ep-bundle-res" data-json>{% for p in ["v1/bundle.md"] %}{% set page = get_page(path=p) %}{% filter escape_html | safe %}{% include "api/bundle.html" %}{% endfilter %}{% endfor %}</code></pre>
             </div>
         </section>
 
         <section class="endpoint" id="ep-agents" aria-labelledby="ep-agents-h">
             <h2 class="endpoint__sig" id="ep-agents-h"><span class="method">GET</span><code>/v1/agents/</code></h2>
             <p class="endpoint__desc">List of all registered agents: name, version, status, category and description. The full list is <a href="#agents">below</a>.</p>
-            {{ m::request(id="ep-agents", path="/v1/agents/", base=base) }}
+            {{ <request id="ep-agents" path="/v1/agents/" base={base} /> }}
             <div class="example">
-                {{ m::response_bar(id="ep-agents", path="/v1/agents/", raw=get_url(path="v1/agents/")) }}
-                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /v1/agents/"><code id="ep-agents-res" data-json>{% filter escape %}{% include "api/agents-list.html" %}{% endfilter %}</code></pre>
+                {{ <response_bar id="ep-agents" path="/v1/agents/" raw={get_url(path="v1/agents/")} /> }}
+                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /v1/agents/"><code id="ep-agents-res" data-json>{% filter escape_html | safe %}{% include "api/agents-list.html" %}{% endfilter %}</code></pre>
             </div>
         </section>
 
         <section class="endpoint" id="ep-agent" aria-labelledby="ep-agent-h">
             <h2 class="endpoint__sig" id="ep-agent-h"><span class="method">GET</span><code>/v1/agents/<span class="param">{name}</span>/</code></h2>
             <p class="endpoint__desc">Detail for a specific agent: repository, binary name, licence, tags, minimum Zentinel version, bundle membership and a download URL per platform. <code>{name}</code> is an agent name from the <a href="#agents">list</a>. Example: <code>waf</code>.</p>
-            {{ m::request(id="ep-agent", path="/v1/agents/waf/", base=base) }}
+            {{ <request id="ep-agent" path="/v1/agents/waf/" base={base} /> }}
             <div class="example">
-                {{ m::response_bar(id="ep-agent", path="/v1/agents/waf/", raw=get_url(path="v1/agents/waf/")) }}
-                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /v1/agents/waf/"><code id="ep-agent-res" data-json>{% for p in ["v1/agents/waf.md"] %}{% set page = get_page(path=p) %}{% filter escape %}{% include "api/agent-detail.html" %}{% endfilter %}{% endfor %}</code></pre>
+                {{ <response_bar id="ep-agent" path="/v1/agents/waf/" raw={get_url(path="v1/agents/waf/")} /> }}
+                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /v1/agents/waf/"><code id="ep-agent-res" data-json>{% for p in ["v1/agents/waf.md"] %}{% set page = get_page(path=p) %}{% filter escape_html | safe %}{% include "api/agent-detail.html" %}{% endfilter %}{% endfor %}</code></pre>
             </div>
         </section>
 
         <section class="endpoint" id="ep-health" aria-labelledby="ep-health-h">
             <h2 class="endpoint__sig" id="ep-health-h"><span class="method">GET</span><code>/v1/health/</code></h2>
             <p class="endpoint__desc">API health status: bundle version, agent count and when the bundle was generated.</p>
-            {{ m::request(id="ep-health", path="/v1/health/", base=base) }}
+            {{ <request id="ep-health" path="/v1/health/" base={base} /> }}
             <div class="example">
-                {{ m::response_bar(id="ep-health", path="/v1/health/", raw=get_url(path="v1/health/")) }}
-                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /v1/health/"><code id="ep-health-res" data-json>{% filter escape %}{% include "api/health.html" %}{% endfilter %}</code></pre>
+                {{ <response_bar id="ep-health" path="/v1/health/" raw={get_url(path="v1/health/")} /> }}
+                <pre class="code code--response" tabindex="0" aria-label="Example response for GET /v1/health/"><code id="ep-health-res" data-json>{% filter escape_html | safe %}{% include "api/health.html" %}{% endfilter %}</code></pre>
             </div>
         </section>
 

@@ -99,15 +99,15 @@ agent's page in [registry.zentinelproxy.io](https://github.com/zentinelproxy/reg
 ## Development
 
 ```bash
+mise install        # zola 0.23.6, pinned in mise.toml
 zola serve          # http://127.0.0.1:1111
 zola build          # into public/
 ```
 
-There is no `mise.toml` here; use the same zola as the other sites (0.19, see
-[zentinelproxy.io#51](https://github.com/zentinelproxy/zentinelproxy.io/issues/51)).
-The site uses no syntax highlighting, so the 0.19/0.22 difference does not
-affect it. zola 0.23 does not build it (its template engine rejects
-`{% import %}`). Keep `minify_html = false` in `config.toml`: minification corrupts
+The templates need Zola 0.23 (Tera 2); older releases cannot read them.
+Cloudflare Pages does not read `mise.toml`: its build command, set in the
+Cloudflare dashboard, names the Zola version too, so change both together.
+Keep `minify_html = false` in `config.toml`: minification corrupts
 the JSON output.
 
 `static/_headers` sets `Content-Type: application/json`, CORS
